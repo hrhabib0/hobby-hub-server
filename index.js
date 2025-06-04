@@ -1,4 +1,4 @@
-require('dotenv').config()
+require('dotenv').config();
 const express = require('express');
 const app = express();
 const cors = require('cors');
@@ -27,7 +27,7 @@ const client = new MongoClient(uri, {
 async function run() {
     try {
         // Connect the client to the server	(optional starting in v4.7)
-        await client.connect();
+        // await client.connect();
 
 
         // collections
@@ -76,8 +76,8 @@ async function run() {
             res.send(result);
         })
         // Send a ping to confirm a successful connection
-        await client.db("admin").command({ ping: 1 });
-        console.log("Pinged your deployment. You successfully connected to MongoDB!");
+        // await client.db("admin").command({ ping: 1 });
+        // console.log("Pinged your deployment. You successfully connected to MongoDB!");
     } finally {
         // Ensures that the client will close when you finish/error
         // await client.close();
@@ -90,9 +90,9 @@ run().catch(console.dir);
 
 
 // test code
-app.get('/', (req, res) => {
-    res.send('server is running');
-})
-app.listen(port, () => {
-    console.log('port is running on', port)
-})
+// app.get('/', (req, res) => {
+//     res.send('server is running');
+// })
+// app.listen(port, () => {
+//     console.log('port is running on', port)
+// })
