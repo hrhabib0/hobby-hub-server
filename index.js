@@ -4,11 +4,9 @@ const app = express();
 const cors = require('cors');
 const port = process.env.PORT || 3000;
 
-
 // middlewar 
 app.use(cors());
 app.use(express.json());
-
 
 // Connect database
 
@@ -29,7 +27,6 @@ async function run() {
         // Connect the client to the server	(optional starting in v4.7)
         // await client.connect();
 
-
         // collections
         const groupsCollection= client.db('groupDB').collection('groups');
 
@@ -43,6 +40,7 @@ async function run() {
             const result = await groupsCollection.find().limit(6).toArray();
             res.send(result)
         })
+        
         // get single group data from database
         app.get('/groups/:id', async(req, res)=>{
             const id = req.params.id;
@@ -50,6 +48,7 @@ async function run() {
             const result = await groupsCollection.findOne(query);
             res.send(result)
         })
+
         // save groupdata to database
         app.post('/groups', async(req,res)=>{
             const newGroup = req.body;
@@ -84,9 +83,6 @@ async function run() {
     }
 }
 run().catch(console.dir);
-
-
-
 
 
 // test code
