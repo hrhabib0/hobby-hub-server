@@ -32,9 +32,15 @@ async function run() {
 
         // collections
         const groupsCollection= client.db('groupDB').collection('groups');
+
         // get the all group data from database
         app.get('/groups', async(req,res)=>{
             const result = await groupsCollection.find().toArray();
+            res.send(result)
+        })
+        // get featured group data
+        app.get('/features-group',async(req, res)=>{
+            const result = await groupsCollection.find().limit(6).toArray();
             res.send(result)
         })
         // get single group data from database
