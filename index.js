@@ -50,6 +50,18 @@ async function run() {
             const result = await groupsCollection.insertOne(newGroup);
             res.send(result)
         })
+        // Update data in database
+        app.put('/groups/:id', async(req,res)=>{
+            const id = req.params.id;
+            const filter = {_id: new ObjectId(id)};
+            const options = {upsert: true};
+            const updatedGroup= req.body;
+            const updatedDoc = {
+                $set: updatedGroup
+            }
+            const result = await groupsCollection.updateOne(filter,updatedDoc,options)
+            res.send(result)
+        })
         // Send a ping to confirm a successful connection
         await client.db("admin").command({ ping: 1 });
         console.log("Pinged your deployment. You successfully connected to MongoDB!");
